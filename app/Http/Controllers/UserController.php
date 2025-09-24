@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use App\Models\Favorite;
+use App\Models\Block;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+
+class UserController extends Controller
+{
+    // ユーザープロフィール画面
+    public function show(User $user)
+    {
+        $currentUser = Auth::user();
+        
+        // ブロック関係をチェック
+        if ($currentUser) {
+            $isBlocked = Block::where('user_id', $currentUser->id)
+                             ->where('blocked_user_id', $user->id)
+                             ->exists();
+            
+            $isBlockedBy = Block::where('user_id', $user->id)
+                               ->where('blocked_user_id', $currentUser->id)
+                               ->exists();
+            
+            if ($isBlocked || $isBlockedBy) {
+                return redirect()->route('home')->with('error', 'このユーザーは表示できません。');
+            }
+        }
+        
+        $posts = $user->posts()->orderBy('created_at', 'desc')->get();
+        return view('users.show', compact('user', 'posts'));
+    }
+    
+    // マイページ
+    public function mypage()
+    {
+        $user = Auth::user();
+        $myPosts = $user->posts()->orderBy('created_at', 'desc')->get();
+        $likedPosts = $user->likes()->with('post')->get()->pluck('post');
+        $favoriteUsers = $user->favoriteUsers()->get();
+        $blockedUsers = $user->blockedUsers()->get();
+        
+        return view('users.mypage', compact('user', 'myPosts', 'likedPosts', 'favoriteUsers', 'blockedUsers'));
+    }
+    
+    // お気に入りユーザートグル
+    public function toggleFavorite(User $user)
+    {
+        $currentUser = Auth::user();
+        
+        // 自分をお気に入りできない
+        if ($currentUser->id === $user->id) {
+            return redirect()->back()->with('error', '自分をお気に入りにできません。');
+        }
+        
+        $favorite = Favorite::where('user_id', $currentUser->id)
+                           ->where('favorite_user_id', $user->id)
+                           ->first();
+        
+        if ($favorite) {
+            // お気に入り削除
+            $favorite->delete();
+            $message = 'サヨナラお気に入りだった人…';
+        } else {
+            // お気に入り追加
+            Favorite::create([
+                'user_id' => $currentUser->id,
+                'favorite_user_id' => $user->id
+            ]);
+            $message = 'お気に入りに追加しました！';
+        }
+        
+        return redirect()->back()->with('success', $message);
+    }
+    
+    // ブロックユーザートグル
+    public function toggleBlock(User $user)
+    {
+        $currentUser = Auth::user();
+        
+        // 自分をブロックできない
+        if ($currentUser->id === $user->id) {
+            return redirect()->back()->with('error', 'もっと自分に自信持って！ブロックはできないよ。。。');
+        }
+        
+        $block = Block::where('user_id', $currentUser->id)
+                     ->where('blocked_user_id', $user->id)
+                     ->first();
+        
+        if ($block) {
+            // ブロック削除
+            $block->delete();
+            $message = 'ブロックを解除しました。';
+        } else {
+            // ブロック追加
+            Block::create([
+                'user_id' => $currentUser->id,
+                'blocked_user_id' => $user->id
+            ]);
+            $message = 'ブロック！見たくない物に蓋をします。';
+        }
+        
+        return redirect()->back()->with('success', $message);
+    }
+}
