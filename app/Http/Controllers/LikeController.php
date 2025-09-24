@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class LikeController extends Controller
 {
-    // Like追加
+    // Like追加・削除（トグル機能）
     public function store(Post $post)
     {
         $user = Auth::user();
@@ -20,31 +20,16 @@ class LikeController extends Controller
                            ->first();
         
         if ($existingLike) {
-            return redirect()->back()->with('info', 'すでにLike済みです。');
-        }
-        
-        Like::create([
-            'user_id' => $user->id,
-            'post_id' => $post->id
-        ]);
-        
-        return redirect()->back()->with('success', 'スキ！');
-    }
-    
-    // Like削除
-    public function destroy(Post $post)
-    {
-        $user = Auth::user();
-        
-        $like = Like::where('user_id', $user->id)
-                   ->where('post_id', $post->id)
-                   ->first();
-        
-        if ($like) {
-            $like->delete();
+            // 既にLikeしている場合は削除（トグル機能）
+            $existingLike->delete();
             return redirect()->back()->with('success', 'Likeを取り消しました。');
+        } else {
+            // Likeしていない場合は追加
+            Like::create([
+                'user_id' => $user->id,
+                'post_id' => $post->id
+            ]);
+            return redirect()->back()->with('success', 'スキ！');
         }
-        
-        return redirect()->back()->with('error', 'Likeが見つかりません。');
     }
 }
