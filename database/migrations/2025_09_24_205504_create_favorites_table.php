@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('favorites', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('favorite_user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
+            
+            // 同じユーザーを重複してお気に入り登録できないようにする
+            $table->unique(['user_id', 'favorite_user_id']);
         });
     }
 

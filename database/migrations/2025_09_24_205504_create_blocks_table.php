@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('blocks', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('blocked_user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
+            
+            // 同じユーザーを重複してブロックできないようにする
+            $table->unique(['user_id', 'blocked_user_id']);
         });
     }
 

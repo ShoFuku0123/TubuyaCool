@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('content', 200); // 日本語50文字×4バイト=200バイト
+            $table->string('image_path')->nullable();
             $table->timestamps();
         });
     }
