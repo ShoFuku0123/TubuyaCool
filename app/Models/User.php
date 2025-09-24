@@ -21,6 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'username',
+        'avatar_path',
     ];
 
     /**
@@ -44,5 +46,41 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // このユーザーの投稿一覧
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
+
+    // このユーザーのLike一覧
+    public function likes()
+    {
+        return $this->hasMany(Like::class);
+    }
+
+    // このユーザーがお気に入り登録したユーザー一覧
+    public function favoriteUsers()
+    {
+        return $this->belongsToMany(User::class, 'favorites', 'user_id', 'favorite_user_id');
+    }
+
+    // このユーザーをお気に入り登録したユーザー一覧
+    public function favoritedBy()
+    {
+        return $this->belongsToMany(User::class, 'favorites', 'favorite_user_id', 'user_id');
+    }
+
+    // このユーザーがブロックしたユーザー一覧
+    public function blockedUsers()
+    {
+        return $this->belongsToMany(User::class, 'blocks', 'user_id', 'blocked_user_id');
+    }
+
+    // このユーザーをブロックしたユーザー一覧
+    public function blockedBy()
+    {
+        return $this->belongsToMany(User::class, 'blocks', 'blocked_user_id', 'user_id');
     }
 }
