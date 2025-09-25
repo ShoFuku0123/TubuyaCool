@@ -61,7 +61,7 @@
                 
                 <!-- 画像プレビュー -->
                 <div id="image-preview" class="mt-4 hidden">
-                    <img id="preview-img" src="" alt="プレビュー" class="max-w-full h-auto rounded-lg">
+                    <img id="preview-img" src="" alt="プレビュー" class="max-w-full max-h-64 h-auto rounded-lg object-contain">
                     <button type="button" onclick="removeImage()" class="mt-2 text-red-500 text-sm hover:text-red-700">
                         画像を削除
                     </button>

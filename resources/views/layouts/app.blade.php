@@ -51,6 +51,28 @@
         .toggle-switch.active::before {
             left: 32px;
         }
+        
+        /* レイヤー順序の修正 */
+        header {
+            position: relative;
+            z-index: 1000;
+        }
+        
+        main {
+            position: relative;
+            z-index: 100;
+        }
+        
+        footer {
+            position: relative;
+            z-index: 100;
+        }
+        
+        /* フラッシュメッセージを最前面に */
+        .flash-messages {
+            position: relative;
+            z-index: 999;
+        }
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen">
@@ -84,25 +106,27 @@
     </header>
 
     <!-- メインコンテンツ -->
-    <main class="container mx-auto px-4 py-6">
+    <main class="container mx-auto px-4 py-6 flex-1">
         <!-- フラッシュメッセージ -->
-        @if(session('success'))
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                {{ session('success') }}
-            </div>
-        @endif
-        
-        @if(session('error'))
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-                {{ session('error') }}
-            </div>
-        @endif
-        
-        @if(session('info'))
-            <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
-                {{ session('info') }}
-            </div>
-        @endif
+        <div class="flash-messages">
+            @if(session('success'))
+                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                    {{ session('success') }}
+                </div>
+            @endif
+            
+            @if(session('error'))
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                    {{ session('error') }}
+                </div>
+            @endif
+            
+            @if(session('info'))
+                <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
+                    {{ session('info') }}
+                </div>
+            @endif
+        </div>
 
         <!-- ページ固有のコンテンツ -->
         @yield('content')

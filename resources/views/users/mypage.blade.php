@@ -97,8 +97,10 @@
                     <p class="text-gray-800 mb-2">{{ $post->content }}</p>
                     
                     @if($post->image_path)
-                        <img src="{{ asset('storage/' . $post->image_path) }}" 
-                             alt="投稿画像" class="max-w-full h-auto rounded-lg mb-2">
+                        <div class="mt-3">
+                            <img src="{{ asset('storage/' . $post->image_path) }}" 
+                                alt="投稿画像" class="max-w-full max-h-96 h-auto rounded-lg object-contain">
+                        </div>
                     @endif
                     
                     <div class="text-sm text-gray-500">
@@ -145,8 +147,10 @@
                     <p class="text-gray-800 mb-2">{{ $post->content }}</p>
                     
                     @if($post->image_path)
-                        <img src="{{ asset('storage/' . $post->image_path) }}" 
-                             alt="投稿画像" class="max-w-full h-auto rounded-lg">
+                        <div class="mt-3">
+                            <img src="{{ asset('storage/' . $post->image_path) }}" 
+                                alt="投稿画像" class="max-w-full max-h-96 h-auto rounded-lg object-contain">
+                        </div>
                     @endif
                 </div>
             @empty

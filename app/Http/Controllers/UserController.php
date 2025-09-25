@@ -88,19 +88,32 @@ class UserController extends Controller
         }
         
         $block = Block::where('user_id', $currentUser->id)
-                     ->where('blocked_user_id', $user->id)
-                     ->first();
+                    ->where('blocked_user_id', $user->id)
+                    ->first();
         
         if ($block) {
             // ブロック削除
             $block->delete();
             $message = 'ブロックを解除しました。';
         } else {
-            // ブロック追加
+            // ブロック追加時：関連データを削除
             Block::create([
                 'user_id' => $currentUser->id,
                 'blocked_user_id' => $user->id
             ]);
+            
+            // お気に入りから削除
+            Favorite::where('user_id', $currentUser->id)
+                    ->where('favorite_user_id', $user->id)
+                    ->delete();
+            
+            // ブロックユーザーの投稿にしたLikeを削除
+            Like::where('user_id', $currentUser->id)
+                ->whereHas('post', function($query) use ($user) {
+                    $query->where('user_id', $user->id);
+                })
+                ->delete();
+            
             $message = 'ブロック！見たくない物に蓋をします。';
         }
         

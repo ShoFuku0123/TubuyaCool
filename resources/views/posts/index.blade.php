@@ -60,7 +60,7 @@
                     @if($post->image_path)
                         <div class="mt-3">
                             <img src="{{ asset('storage/' . $post->image_path) }}" 
-                                 alt="投稿画像" class="max-w-full h-auto rounded-lg">
+                                alt="投稿画像" class="max-w-full max-h-96 h-auto rounded-lg object-contain">
                         </div>
                     @endif
                 </div>
