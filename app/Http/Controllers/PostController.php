@@ -18,17 +18,10 @@ class PostController extends Controller
         if ($user) {
             // サインイン済み：過去2日間の投稿をブロックユーザー除外して表示
             $blockedUserIds = $user->blockedUsers()->pluck('blocked_user_id')->toArray();
-            $posts = Post::whereNotIn('user_id', $blockedUserIds)
-                        ->where('created_at', '>=', now()->subDays(2))
-                        ->with(['user', 'likes'])
-                        ->orderBy('created_at', 'desc')
-                        ->get();
+            $posts = Post::whereNotIn('user_id', $blockedUserIds)->get();
         } else {
             // 未サインイン：過去1時間の投稿のみ表示
-            $posts = Post::where('created_at', '>=', now()->subHour())
-                        ->with(['user', 'likes'])
-                        ->orderBy('created_at', 'desc')
-                        ->get();
+            $posts = Post::where('created_at', '>=', now()->subHour())->get();
         }
         
         return view('posts.index', compact('posts'));

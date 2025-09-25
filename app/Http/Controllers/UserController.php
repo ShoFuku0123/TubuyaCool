@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Favorite;
 use App\Models\Block;
+use App\Models\Like;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -118,5 +119,29 @@ class UserController extends Controller
         }
         
         return redirect()->back()->with('success', $message);
+    }
+
+    public function updateAvatar(Request $request)
+    {
+        $request->validate([
+            'avatar' => 'required|image|mimes:jpeg,png|max:2048'
+        ]);
+
+        $user = Auth::user();
+        
+        // 古いアバターを削除
+        if ($user->avatar_path) {
+            Storage::disk('public')->delete($user->avatar_path);
+        }
+        
+        // 新しいアバターを保存
+        $path = $request->file('avatar')->store('avatars', 'public');
+        
+        // データベースを更新
+        $user->update([
+            'avatar_path' => $path
+        ]);
+        
+        return redirect()->back()->with('success', 'アバターを更新しました！');
     }
 }

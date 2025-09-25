@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
     // ユーザー関連
     Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
     Route::get('/mypage', [UserController::class, 'mypage'])->name('mypage');
-    Route::post('/favorite/{user}', [UserController::class, 'toggleFavorite'])->name('favorite.toggle');
+    Route::post('/user/avatar', [UserController::class, 'updateAvatar'])->name('user.updateAvatar');
+    Route::post('/favorite/{user}', [UserController::class, 'toggleFavorite'])->name(name: 'favorite.toggle');
     Route::post('/block/{user}', [UserController::class, 'toggleBlock'])->name('block.toggle');
 });

@@ -143,7 +143,6 @@
     <!-- お気に入りユーザーの投稿（サインイン時のみ、JavaScriptで切り替え） -->
     @auth
     <div id="favorite-posts" class="posts-container" style="display: none;">
-        <!-- お気に入り投稿はJavaScriptで動的に読み込む予定 -->
         <div class="bg-white rounded-lg shadow-md p-8 text-center">
             <i class="fas fa-star text-4xl text-yellow-400 mb-4"></i>
             <p class="text-gray-600">お気に入りユーザーの投稿がここに表示されます</p>
@@ -168,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function() {
         mainTab.classList.remove('text-gray-500');
         favoriteTab.classList.remove('active', 'border-blue-500', 'text-blue-600', 'font-semibold');
         favoriteTab.classList.add('text-gray-500');
-
+        
         // コンテンツを切り替え
         mainPosts.style.display = 'block';
         favoritePosts.style.display = 'none';
@@ -180,11 +179,17 @@ document.addEventListener('DOMContentLoaded', function() {
         favoriteTab.classList.remove('text-gray-500');
         mainTab.classList.remove('active', 'border-blue-500', 'text-blue-600', 'font-semibold');
         mainTab.classList.add('text-gray-500');
-
+        
         // コンテンツを切り替え
         mainPosts.style.display = 'none';
         favoritePosts.style.display = 'block';
     });
+
+    // 10秒後に更新ボタンを表示
+    setTimeout(function() {
+        document.getElementById('update-button').style.display = 'block';
+    }, 10000);
 });
 </script>
 @endauth
+@endsection
