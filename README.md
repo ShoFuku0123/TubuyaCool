@@ -1,61 +1,85 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<h1 align="center">TubuyaCool-app</h1>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+シンプルなマイクロSNSを目指した Laravel 製の Web アプリケーションです。
+ユーザー登録後、テキストと画像付きの投稿を作成し、他の人の投稿に「スキ！」を押したり、
+お気に入りユーザー登録・ブロックといったソーシャル機能を楽しめます。
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ 主な機能
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- ユーザー認証（登録・ログイン・ログアウト）
+- 投稿（文章 + 画像）
+- 投稿に対する「スキ！」（いいね）機能（トグル式）
+- ユーザーのお気に入り登録／解除
+- ユーザーのブロック／解除（ブロック時に関連データをクリア）
+- タイムライン表示（ログイン時は過去2日分、非ログイン時は1時間分）
+- ブロックしたユーザーの投稿はタイムラインに表示しない
+- マイページで自身の投稿、いいねした投稿、お気に入り・ブロック一覧を確認
+- プロフィールページからアバター画像をアップロード
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ 技術スタック
 
-## Learning Laravel
+- PHP 8.x
+- Laravel 10
+- MySQL / SQLite （データベースは `config/database.php` で設定）
+- ファイルストレージは `storage/app/public`（`php artisan storage:link` を実行）
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🚀 セットアップ方法
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+以下の手順でローカル環境を構築し、GitHub に公開できる状態にします。
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. リポジトリをクローン
+	```bash
+	git clone https://github.com/あなたのユーザ名/TubuyaCool-app.git
+	cd TubuyaCool-app
+	```
+2. 依存パッケージをインストール
+	```bash
+	composer install
+	npm install && npm run dev   # フロントエンド資産をビルド
+	```
+3. 環境ファイルを作成・調整
+	```bash
+	cp .env.example .env
+	php artisan key:generate
+	# DB接続やメール設定を .env に記述
+	```
+4. データベースマイグレーション
+	```bash
+	php artisan migrate
+	```
+5. ストレージリンク作成（画像アップロード用）
+	```bash
+	php artisan storage:link
+	```
+6. 開発サーバ起動
+	```bash
+	php artisan serve
+	```
 
-## Laravel Sponsors
+ブラウザで `http://localhost:8000` にアクセスするとアプリが表示されます。
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📁 ディレクトリ構成（主要部分）
 
-### Premium Partners
+```
+app/Models   ── User, Post, Like, Favorite, Block
+app/Http/Controllers
+  ├── PostController
+  ├── LikeController
+  └── UserController
+database/migrations  ── ユーザ・投稿・いいね・お気に入り・ブロック用テーブル
+resources/views    ── Blade テンプレート
+routes/web.php     ── ルーティング定義
+``` 
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 📝 ライセンス
 
-## Contributing
+MIT ライセンスの下で公開されています。詳細は [LICENSE](LICENSE) をご確認ください。
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+この README は GitHub で公開することを意識して書いてあります。
+アプリの拡張やバグ修正、デザインの改善などは自由に行ってください。
+楽しんで開発を進めましょう！
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
